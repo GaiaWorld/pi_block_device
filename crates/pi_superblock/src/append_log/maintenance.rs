@@ -225,7 +225,12 @@ impl SuperblockAppendLog {
         }
         // Fixed snapshot: a failed item stays owned by the guard and is not attempted twice.
         while let Some(closed) = round.remaining.front() {
-            if self.storage.archive(closed.clone()).await.is_err() {
+            if self
+                .storage
+                .archive(closed.clone(), None, None)
+                .await
+                .is_err()
+            {
                 self.set_phase(LogMaintenancePhase::ArchiveRetry);
                 return Ok(MaintenanceOutcome::ArchiveRetryPending { state: current });
             }

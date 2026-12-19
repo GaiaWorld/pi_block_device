@@ -1,6 +1,6 @@
 [package]
 name = "pi_superblock"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 rust-version = "1.85"
 authors = ["vmos <vmosone007@gmail.com>"]
@@ -19,18 +19,18 @@ default = []
 test-support = []
 
 [dependencies]
-arc-swap = "=1.9.2"
-smallvec = "=1.15.2"
-rpds = "=1.1.0"
-pi_block_device = { path = "../pi_block_device", version = "0.2.0" }
-pi_append_log = { path = "D:/dev/pi_append_log", version = "=0.4.0" }
-pi_async_fs = "=0.1.2"
-pi_result = "=0.1.1"
-bytes = "=1.12.1"
-futures-core = "=0.3.34"
-futures-lite = "=2.6.1"
-async-lock = "=3.4.2"
+arc-swap = "1.9"
+smallvec = "1.16"
+rpds = "1.2"
+pi_block_device = { path = "../pi_block_device", version = "0.2" }
+pi_append_log = "0.6"
+pi_async_fs = "0.1"
+pi_result = "0.2"
+bytes = "1.12"
+futures-core = "0.3"
+futures-lite = "2.7"
+async-lock = "3.5"
 
 [dev-dependencies]
-pi_file_block_device = { path = "../pi_file_block_device", version = "0.1.0" }
-tempfile = "=3.27.0"
+pi_file_block_device = { path = "../pi_file_block_device", version = "0.1" }
+tempfile = "3"

@@ -53,6 +53,6 @@ fn overlapping_archive_waits_then_consumes_cancelled_real_archive_responsibility
         assert!(log.pending_archive.lock().unwrap().is_empty());
         assert_eq!(log.maintenance_phase(), LogMaintenancePhase::Active);
         // Dependency observes ArchiveOnly and succeeds again; no fixture archive implementation.
-        log.storage.archive(closed).await.unwrap();
+        log.storage.archive(closed, None, None).await.unwrap();
     });
 }

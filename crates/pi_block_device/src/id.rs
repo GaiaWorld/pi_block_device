@@ -189,7 +189,7 @@ impl BlockDeviceId {
     pub fn generate() -> Result<Self, getrandom::Error> {
         loop {
             let mut bytes = [0_u8; 16];
-            getrandom::getrandom(&mut bytes)?;
+            getrandom::fill(&mut bytes)?;
             if bytes.iter().any(|byte| *byte != 0) {
                 return Ok(Self(bytes));
             }

@@ -63,8 +63,14 @@ fn real_archive_is_idempotent_and_failed_round_retains_queue() {
             DurableAppendOutcome::Durable { .. }
         ));
         let closed = log.storage.rotate().await.unwrap().unwrap();
-        log.storage.archive(closed.clone()).await.unwrap();
-        log.storage.archive(closed.clone()).await.unwrap();
+        log.storage
+            .archive(closed.clone(), None, None)
+            .await
+            .unwrap();
+        log.storage
+            .archive(closed.clone(), None, None)
+            .await
+            .unwrap();
         log.pending_archive
             .lock()
             .unwrap()
