@@ -1,6 +1,6 @@
 # pi_superblock
 
-pi_superblock 在 pi_block_device backend 协议之上提供静态设备注册、应用状态持久化、事务元数据、恢复、固定快照和日志维护。持久元数据由内部 SuperblockAppendLog 写入用户授权本地源码 D:/dev/pi_append_log，精确 version =0.4.0；不是 registry 发布声明。pi_async_fs 直接精确依赖 =0.1.2，日志的 "0.1" 同样解析到该 registry 版本。现用 append/build/visitor/codec/rotate/archive API 经 workspace --lib 编译兼容，无适配实现改动；crate 不公开 log trait，也不依赖具体 backend 实现。
+pi_superblock 在 pi_block_device backend 协议之上提供静态设备注册、应用状态持久化、事务元数据、恢复、固定快照和日志维护。内部 SuperblockAppendLog 使用 pi_append_log 0.7 写入持久元数据。crate 不公开 log trait，也不依赖具体 backend 实现。
 
 刷新复审：append_confirmed 强制 durable=true 并 await 日志 append；本地日志先 await 底层 append，再 DataAndMetadata flush，正常完成路径符合 0.1.2 合同。rotate 的 flush_append_barrier 只在同一 owner 的操作串行化范围成立，不是全资源屏障。日志 builder 要求调用方排除同 root 的其它 owner/进程/别名，当前 Superblock 根独占未实现；不能把刷新作为该排他性的替代。durable_tests 的 barrier 名称及注入 future 只证明等待/错误分类，不证明跨资源、目录项或掉电持久性。commit/prepare 已实现，旧测试已迁移；未完成的故障专项见下文。
 

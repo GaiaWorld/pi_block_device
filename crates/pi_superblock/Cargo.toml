@@ -1,6 +1,6 @@
 [package]
 name = "pi_superblock"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2024"
 rust-version = "1.85"
 authors = ["vmos <vmosone007@gmail.com>"]
@@ -23,7 +23,7 @@ arc-swap = "1.9"
 smallvec = "1.16"
 rpds = "1.2"
 pi_block_device = { path = "../pi_block_device", version = "0.2" }
-pi_append_log = "0.6"
+pi_append_log = "0.7"
 pi_async_fs = "0.1"
 pi_result = "0.2"
 bytes = "1.12"
